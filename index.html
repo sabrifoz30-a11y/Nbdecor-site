@@ -245,6 +245,7 @@ label.f{display:grid;gap:5px;font-size:13.5px;font-weight:500;min-width:0}
 .chcats button[aria-pressed="true"]{background:#517da2;color:#fff}
 .chfeed{max-width:520px;margin:0 auto;padding:8px 10px;display:grid;gap:12px}
 .chpin{background:var(--surface);color:var(--fg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chsec{text-align:center;margin:6px 0 -2px}.chsec span{display:inline-block;background:rgba(0,0,0,.35);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:4px 14px}
 .chpost{background:var(--surface);color:var(--fg);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .chpost.on{outline:3px solid #4fae4e}
 .chalb{display:grid;gap:2px}.chalb.n2,.chalb.n3,.chalb.n4{grid-template-columns:1fr 1fr}
@@ -983,12 +984,14 @@ function chAll(){if(S.chP===undefined){S.chP=null;fetch(SB_URL+"/rest/v1/rpc/cha
 function chById(id){return (S.chP||[]).find(function(p){return p.id===id})||byId(id)}
 function channelView(){var all=chAll();if(!all)return '<div class="chan"><header class="chtop"><div class="chav">🌹</div><div class="chti"><b>'+esc(data.shop.name||"ورد الجملة")+'</b><small>جارٍ التحميل…</small></div></header><div class="chfeed"><div class="chpin">جارٍ تحميل المنتجات…</div></div></div>';
     var cats=[""].concat((data.shop.cats||[]).filter(function(c){return all.some(function(p){return p.cat===c})})),cs=S.cs||{},n=Object.keys(cs).length;
-    var list=sorted(all.filter(function(p){return !S.ccat||p.cat===S.ccat}));
+    var list=sorted(all.filter(function(p){return !S.ccat||p.cat===S.ccat})).map(function(p,i){return{p:p,i:i,g:chGrp(p)}}).sort(function(a,b){return a.g-b.g||a.i-b.i});
     return '<div class="chan"><header class="chtop"><div class="chav">🌹</div><div class="chti"><b>'+esc(data.shop.name||"ورد الجملة")+'</b><small>'+all.length+' منتج · أسعار الجملة · الدفع عند الاستلام</small></div><a class="chshop" href="/">المتجر</a></header>'+
     '<nav class="chcats">'+cats.map(function(c){return '<button data-act="ccat" data-v="'+esc(c)+'" aria-pressed="'+((S.ccat||"")===c)+'">'+(c?esc(c):'الكل')+'</button>'}).join("")+'</nav>'+
     '<div class="chfeed"><div class="chpin">📌 اضغط <b>⬇️ تحميل</b> على صور المنتجات التي تريدها لحفظها في هاتفك، ثم اضغط <b>إرسال صور الطلبية عبر الواتساب</b> في الأسفل وأرسلها لنا مع الكمية. أقل طلبية '+minQ()+' قطع.</div>'+
-    list.map(chPost).join("")+'</div>'+
+    list.map(function(x,k){return (k===0||list[k-1].g!==x.g?'<div class="chsec"><span>'+CHG[x.g][1]+'</span></div>':'')+chPost(x.p)}).join("")+'</div>'+
     '<div class="chbar"><a class="chwa" data-act="cwa" href="'+esc(chWaUrl())+'" target="_blank" rel="noopener">💬 إرسال صور الطلبية عبر الواتساب</a></div></div>'}
+  var CHG=[["WR","💐 الورود"],["BW","💐 بوكيهات مغلّفة"],["GB","🎁 علب وهدايا"],["DC","✨ ديكور الأعراس"],["BK","🏮 مباخر كهربائية"],["FZ","💡 أباجورات"],["CH","🪴 نباتات الزينة"],["","📦 منتجات أخرى"]];
+  function chGrp(p){var r=String(p.ref||"").toUpperCase();for(var i=0;i<CHG.length-1;i++)if(r.indexOf(CHG[i][0]+"-")===0)return i;return CHG.length-1}
   function chImgs(p){var ims=p.imgs&&p.imgs.length?p.imgs:[{u:p.img,c:""}];return ims.filter(function(m){return m&&m.u})}
   function chPost(p){var ims=chImgs(p),r=priceRange(p),v=r?r[0]:p.price,on=!!(S.cs||{})[p.id],o=options(p),c=ctnOf(p);
     var alb='<div class="chalb n'+Math.min(ims.length,4)+'">'+ims.map(function(m,i){var lb=isModel(p)?(String(m.c||"").trim()||String(i+1)):String(m.c||"").trim();
