@@ -28,6 +28,8 @@ begin
     if retail then
       pr := case when (p->>'rprice') ~ '^[0-9.]+$' and (p->>'rprice')::numeric > 0 then (p->>'rprice')::numeric else public.item_price(p, it - 'carton') end;
       it := it - 'carton';
+      if (p->>'qmin') ~ '^[0-9]+$' and q < (p->>'qmin')::int then raise exception 'qty rule %', coalesce(p->>'ref',''); end if;
+      if (p->>'qmax') ~ '^[0-9]+$' and (p->>'qmax')::int > 0 and q > (p->>'qmax')::int then raise exception 'qty rule %', coalesce(p->>'ref',''); end if;
     else
       pr := public.item_price(p, it);
     end if;
