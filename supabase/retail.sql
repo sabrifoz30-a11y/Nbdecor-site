@@ -26,7 +26,7 @@ begin
     q := case when (it->>'qty') ~ '^[0-9]+$' then (it->>'qty')::int else 0 end;
     if q < 1 or q > 100000 then raise exception 'bad qty'; end if;
     if retail then
-      pr := case when (p->>'rprice') ~ '^[0-9.]+$' then (p->>'rprice')::numeric end;
+      pr := case when (p->>'rprice') ~ '^[0-9.]+$' and (p->>'rprice')::numeric > 0 then (p->>'rprice')::numeric else public.item_price(p, it - 'carton') end;
       it := it - 'carton';
     else
       pr := public.item_price(p, it);

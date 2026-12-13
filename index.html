@@ -1046,7 +1046,7 @@ function channelView(){var all=chAll();if(!all)return '<div class="chan"><header
 
 /* ===== retail shop (settings.shopMode = "retail") ===== */
 function isRetail(){return data.shop.shopMode==="retail"}
-function rp(p){return +p.rprice||0}
+function rp(p){return +p.rprice||+p.price||0}
 function rList(){return sorted(data.products.filter(function(p){return rp(p)>0&&(!S.cat||p.cat===S.cat)}))}
 function rHeader(){return '<header class="top rtop"><div class="wrap"><div class="brand"><button class="brand-name" data-act="rhome">'+esc(data.shop.name)+'</button>'+(data.shop.rsub?'<span class="brand-sub">'+esc(data.shop.rsub)+'</span>':'')+'</div></div></header>'}
 function rView(){if(S.rp&&byId(S.rp))return rProduct(byId(S.rp));var all=data.products.filter(function(p){return rp(p)>0}),list=rList();
