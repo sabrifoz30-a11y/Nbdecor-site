@@ -39,3 +39,9 @@ On every staff.html change bump both `APPV` in staff.html and `version.txt` to t
 - `communes` (per store + delivery company) synced from the carrier (Ecotrack: /api/v1/get/communes returns all ~1542 with has_stop_desk).
 - Arabic names: `commune_names` loaded from the open npm dataset @dzcode-io/leblad (matched by postal code, else by name) + 10 manual fixes; a trigger fills `communes.name_ar` on every sync.
 - Orders store `customer.commune` (Latin, as the carrier expects) and `customer.commune_ar`.
+
+## Editing the shop (index.html)
+The old build scripts that generated index.html were lost with an earlier work machine. index.html is now the source:
+the app code is the `<script type="text/plain" id="app-js">` block (inserted into the page at load), the CSS is the last
+`<style>` block before it. Edit those directly. Retail mode (settings.shopMode = "retail") lives in the "retail shop"
+section near the end of app-js; supabase/retail.sql makes place_order use each product's rprice in that mode.
