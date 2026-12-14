@@ -1059,8 +1059,8 @@ function channelView(){var all=chAll();if(!all)return '<div class="chan"><header
 /* ===== retail shop (settings.shopMode = "retail") ===== */
 function isRetail(){return data.shop.shopMode==="retail"}
 function abTests(){var a=data.shop.ab;return Array.isArray(a)?a.filter(function(t){return t&&t.st==="run"&&t.pid&&Array.isArray(t.vs)&&t.vs.length>1}):[]}
-function abFor(p){if(!p||!isRetail())return null;var t=abTests().find(function(x){return x.pid===p.id});if(!t)return null;var M=abFor.m||(abFor.m={}),k="nb-ab-"+t.id,v=M[k];
-  if(v==null){try{v=localStorage.getItem(k)}catch(e){}}if(!t.vs.some(function(x){return x.k===v})){v=t.vs[Math.floor(Math.random()*t.vs.length)].k;try{localStorage.setItem(k,v)}catch(e){}}M[k]=v;return {t:t,v:t.vs.find(function(x){return x.k===v})}}
+function abFor(p){if(!p||!isRetail()||/[?&]nab=1/.test(location.search))return null;var t=abTests().find(function(x){return x.pid===p.id});if(!t)return null;var M=abFor.m||(abFor.m={}),k="nb-ab-"+t.id,v=M[k];
+  if(v==null){try{v=localStorage.getItem(k)}catch(e){}}if(!t.vs.some(function(x){return x.k===v})){var tw=t.vs.reduce(function(z,x){return z+(+x.w>0?+x.w:0)},0);if(tw>0){var rr=Math.random()*tw;v=t.vs[t.vs.length-1].k;for(var wi=0;wi<t.vs.length;wi++){rr-=(+t.vs[wi].w>0?+t.vs[wi].w:0);if(rr<0){v=t.vs[wi].k;break}}}else v=t.vs[Math.floor(Math.random()*t.vs.length)].k;try{localStorage.setItem(k,v)}catch(e){}}M[k]=v;return {t:t,v:t.vs.find(function(x){return x.k===v})}}
 function abTag(p){var a=abFor(p);return a?{t:a.t.id,v:a.v.k}:undefined}
 function abMark(p){var a=abFor(p);if(!a)return;var Ms=abMark.s||(abMark.s={}),k=a.t.id+":"+a.v.k;if(Ms[k])return;Ms[k]=1;setTimeout(function(){try{if(window.TK)TK("abv",{t:a.t.id,v:a.v.k,ref:p.ref})}catch(e){}},0)}
 function rp(p){var a=abFor(p);if(a&&+a.v.p>0)return +a.v.p;return +p.rprice||+p.price||0}
