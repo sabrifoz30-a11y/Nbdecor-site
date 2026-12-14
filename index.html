@@ -1166,7 +1166,7 @@ function rFee(){var q=shipQ();return q&&q.fee?q.fee:0}
 function rTot(p){var sl=rSel(p);return rpS(p)*sl.q+rFee()}
 function rKey(p,sl){var t=[];if(options(p).length&&sl.c)t.push(sl.c);xdims(p).forEach(function(dx,i){var v=(sl.x||{})[i];if(xOpts(dx).length&&v)t.push(v)});return t.join(" / ")}
 function rCombo(p){return p.vars&&p.vars[rKey(p,rSel(p))]||null}
-function rpS(p){var v=rCombo(p);return v&&+v.p>0?+v.p:rp(p)}
+function rpS(p){var ab=abFor(p);if(ab&&ab.v&&ab.v.vp){var vk=rKey(p,rSel(p));if(+ab.v.vp[vk]>0)return +ab.v.vp[vk]}var v=rCombo(p);return v&&+v.p>0?+v.p:rp(p)}
 function rSum(p){var sl=rSel(p),f=rFee(),kk=rKey(p,sl);return '<div class="srow"><span>'+esc(p.name||p.ref)+(kk?' - '+esc(kk.split(" / ").join(" - ")):'')+' × '+sl.q+'</span><b>'+fmt(rpS(p)*sl.q)+'</b></div><div class="srow"><span>التوصيل</span><b>'+(form.wilaya?(f?fmt(f):'—'):'اختر الولاية')+'</b></div><div class="srow sgrand"><span>المجموع عند الاستلام</span><b>'+fmt(rTot(p))+'</b></div>'}
 function rUpd(){var p=byId(S.rp);if(!p)return;var pb=document.getElementById("rpbig");if(pb&&pb.firstChild&&pb.firstChild.nodeType===3)pb.firstChild.textContent=fmt(rpS(p));var cv=rCombo(p),fo=document.getElementById("fe-rc");if(fo)fo.textContent=cv&&cv.off?"هذا الاختيار غير متوفر حالياً، اختر غيره.":(fo.textContent==="هذا الاختيار غير متوفر حالياً، اختر غيره."?"":fo.textContent);var a=document.getElementById("rsum");if(a)a.innerHTML=rSum(p);var t=document.getElementById("rtot");if(t)t.textContent=fmt(rTot(p))}
 var rBusy=false;

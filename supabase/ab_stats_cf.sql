@@ -14,6 +14,8 @@ begin
     select x->'ab'->>'v' k, count(distinct o.id) n,
       count(distinct o.id) filter (where o.status not in ('cancelled')) ok,
       count(distinct o.id) filter (where o.status = 'delivered') del,
+      coalesce(sum((x->>'price')::numeric * (x->>'qty')::numeric) filter (where o.status = 'delivered'),0) drev,
+      coalesce(sum((x->>'qty')::numeric) filter (where o.status = 'delivered'),0) dqty,
       count(distinct o.id) filter (where o.status in ('confirmed','preparing','ready','shipped','delivered','returned')) cf,
       coalesce(sum((x->>'price')::numeric * (x->>'qty')::numeric) filter (where o.status not in ('cancelled','returned')),0) rev,
       coalesce(sum((x->>'qty')::numeric) filter (where o.status not in ('cancelled','returned')),0) qty
@@ -21,6 +23,6 @@ begin
      where o.store_id = st and o.created_at >= since and jsonb_typeof(o.items) = 'array' and x->'ab'->>'t' = tid
        and not public.order_held(o) group by 1)
   select jsonb_build_object('views', coalesce((select jsonb_object_agg(k, n) from v where k is not null), '{}'::jsonb),
-    'orders', coalesce((select jsonb_object_agg(k, jsonb_build_object('n', n, 'ok', ok, 'del', del, 'cf', cf, 'rev', rev, 'qty', qty)) from o where k is not null), '{}'::jsonb)) into r;
+    'orders', coalesce((select jsonb_object_agg(k, jsonb_build_object('n', n, 'ok', ok, 'del', del, 'cf', cf, 'drev', drev, 'dqty', dqty, 'rev', rev, 'qty', qty)) from o where k is not null), '{}'::jsonb)) into r;
   return r;
 end $function$
