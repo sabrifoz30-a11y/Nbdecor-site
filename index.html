@@ -724,9 +724,10 @@ function thanksView(){var o=S.lastOrder||{};
   '<section class="panel"><h2>ملخص الطلبية</h2>'+(o.items||[]).map(function(it){return '<div class="line"><img src="'+esc(th(it.img))+'" alt=""><div class="line-meta"><span class="ref">'+esc(it.ref)+'</span><span class="small">'+(it.variant||[]).map(esc).join(" · ")+((it.variant||[]).length?' · ':'')+'الكمية: '+it.qty+'</span></div><b class="price">'+fmt(it.price*it.qty)+'</b></div>'}).join("")+
   (o.fee!=null?'<div class="total ship"><span>المنتجات</span><b>'+fmt(o.total)+'</b></div><div class="total ship"><span>التوصيل ('+(o.delivery==="مكتب"?"مكتب":"المنزل")+')</span><b>'+fmt(o.fee)+'</b></div><div class="total"><span>الإجمالي عند الاستلام</span><b>'+fmt(o.total+o.fee)+'</b></div><div class="shipinfo">ℹ️ سعر التوصيل لطرد واحد، وقد يتغيّر حسب عدد الطرود ووزنها. نخبرك بالسعر النهائي بعد إكمال تغليف طلبيتك.</div><span class="muted small">'+esc(o.wilaya||"")+' · الدفع عند الاستلام.</span>':'<div class="total"><span>المجموع</span><b>'+fmt(o.total)+'</b></div><span class="muted small">سعر التوصيل يُحدَّد حسب الولاية ('+esc(o.wilaya||"")+'). الدفع عند الاستلام.</span>')+'</section>'+
   '<section class="panel"><button class="btn btn-main" data-act="go" data-v="shop">متابعة التسوق</button>'+(waPhone()?'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+waPhone()+'?text='+encodeURIComponent("السلام عليكم، بخصوص طلبيتي رقم #"+o.no)+'">💬 تواصل معنا عبر واتساب</a>':'')+'</section></main>'}
-function wilOff(n){var sh=data.shop.shipping||{},cs=sh.companies||[],c=null;for(var i=0;i<cs.length;i++)if(cs[i].id===sh.def)c=cs[i];c=c||cs[0];if(!c||!c.rates||!Object.keys(c.rates).length)return false;var r=c.rates[String(n)];return !r||!!r.off||!(+r.h>0||+r.d>0)}
-function shipQ(){var sh=data.shop.shipping||{},cs=sh.companies||[],c=null;for(var i=0;i<cs.length;i++)if(cs[i].id===sh.def)c=cs[i];c=c||cs[0];
-  if(!c||!c.rates||!Object.keys(c.rates).length)return null;if(!form.wilaya)return{need:1};var r=c.rates[String(+form.wilaya)],desk=form.delivery==="مكتب";
+function wilOff(n){var R=shipRates();if(!R||!Object.keys(R).length)return false;var r=R[String(n)];return !r||!!r.off||!(+r.h>0||+r.d>0)}
+function shipRates(){var sh=data.shop.shipping||{};if(sh.src==="manual"&&sh.manual&&typeof sh.manual==="object")return sh.manual;var cs=sh.companies||[],c=null;for(var i=0;i<cs.length;i++)if(cs[i].id===sh.def)c=cs[i];c=c||cs[0];return c&&c.rates||null}
+function shipQ(){var R=shipRates();
+  if(!R||!Object.keys(R).length)return null;if(!form.wilaya)return{need:1};var r=R[String(+form.wilaya)],desk=form.delivery==="مكتب";
   if(!r||r.off)return{none:1};var v=+(desk?r.d:r.h);if(!v)return{nomode:1,desk:desk};return{fee:v}}
 function shipBox(){var q=shipQ(),t=cartTotal();
   if(!q)return '<span class="muted small">سعر التوصيل يُحدَّد حسب الولاية. الدفع عند الاستلام.</span>';
@@ -777,7 +778,7 @@ function cartPieces(){return cartLines().reduce(function(s,x){var c=x.l.ct&&ctnO
 function minOk(){return cartPieces()>=minQ()}
 function minBox(){var n=cartPieces(),m=minQ();if(!m||n>=m)return "";return '<div class="minbox">⚠️ أقل كمية للطلب <b>'+m+' قطع</b> (من منتجات مختلفة). في سلتك <b>'+n+'</b>، أضف <b>'+(m-n)+'</b> قطع أخرى.</div>'}
 function fld(k,label,ctrl,help){return '<div class="fld" id="fw-'+k+'"><label class="fl" for="f-'+k+'">'+label+'</label>'+ctrl+(help?'<span class="fh">'+help+'</span>':'')+'<span class="fe" id="fe-'+k+'"></span></div>'}
-function feeFor(mode){var sh=data.shop.shipping||{},cs=sh.companies||[],c=null;for(var i=0;i<cs.length;i++)if(cs[i].id===sh.def)c=cs[i];c=c||cs[0];if(!c||!c.rates||!form.wilaya)return null;var r=c.rates[String(+form.wilaya)];if(!r||r.off)return null;var v=+(mode==="مكتب"?r.d:r.h);return v>0?v:null}
+function feeFor(mode){var R=shipRates();if(!R||!form.wilaya)return null;var r=R[String(+form.wilaya)];if(!r||r.off)return null;var v=+(mode==="مكتب"?r.d:r.h);return v>0?v:null}
 function dlBox(){return ['منزل','مكتب'].map(function(m){var on=(form.delivery||"منزل")===m,f=feeFor(m),na=form.wilaya&&f==null;return '<button type="button" class="dlr'+(on?' on':'')+(na?' na':'')+'" data-act="dlpick" data-v="'+m+'" aria-pressed="'+on+'"><i class="rd"></i><span>'+(m==="مكتب"?'توصيل إلى المكتب':'توصيل إلى المنزل')+':</span><b>'+(form.wilaya?(f!=null?fmt(f):'غير متوفر'):'اختر الولاية')+'</b></button>'}).join("")}
 function reDl(){var b=document.getElementById("dlbox");if(b)b.innerHTML=dlBox()}
 function grandTotal(){var q=shipQ();return cartTotal()+(q&&q.fee?q.fee:0)}
