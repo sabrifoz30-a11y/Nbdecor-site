@@ -4,8 +4,9 @@ declare comp jsonb;
 begin
   if sh is null then return null; end if;
   if sh->>'src' = 'manual' and jsonb_typeof(sh->'manual') = 'object' then return sh->'manual'; end if;
-  select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c where c->>'id' = coalesce(sh->>'def','') limit 1;
-  if comp is null then select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c limit 1; end if;
+  select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c where c->>'id' = coalesce(sh->>'def','') and c->>'kind' is null limit 1;
+  if comp is null then select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c where c->>'kind' is null and jsonb_typeof(c->'rates') = 'object' and c->'rates' <> '{}'::jsonb limit 1; end if;
+  if comp is null then select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c where c->>'kind' is null limit 1; end if;
   return comp->'rates';
 end $f$;
 
@@ -19,8 +20,7 @@ begin
   if rs is null then return jsonb_build_object('fee', null); end if;
   if sh->>'src' = 'manual' and jsonb_typeof(sh->'manual') = 'object' then nm := 'manual';
   else
-    select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c where c->>'id' = coalesce(sh->>'def','') limit 1;
-    if comp is null then select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c limit 1; end if;
+    select c into comp from jsonb_array_elements(coalesce(sh->'companies','[]'::jsonb)) c where c->>'kind' is null and c->'rates' = public.ship_rates(sh) limit 1;
     nm := comp->>'name';
   end if;
   w := coalesce(nullif(customer->>'wilaya_no',''), split_part(coalesce(customer->>'wilaya',''),' ',1));
