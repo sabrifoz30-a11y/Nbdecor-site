@@ -40,13 +40,18 @@ declare cfg jsonb; mode text; r jsonb; pick uuid;
 begin
   select data into cfg from public.team_cfg where store_id = st;
   cfg := coalesce(cfg, '{}'::jsonb);
-  -- exceptions, first match wins
+  -- exceptions, first match wins. rule: {t: wil|src|tot|pid, vs: [values] (or legacy v), uids: [members] (or legacy uid)}
   for r in select * from jsonb_array_elements(case when jsonb_typeof(cfg->'rules') = 'array' then cfg->'rules' else '[]'::jsonb end) loop
-    if (r->>'uid') is not null and exists (select 1 from public.team_eligible(st) e where e::text = r->>'uid') and (r->>'uid') is distinct from skip::text and (
-         (r->>'t' = 'pid' and exists (select 1 from jsonb_array_elements(case when jsonb_typeof(o.items) = 'array' then o.items else '[]'::jsonb end) it where it->>'id' = r->>'v'))
-      or (r->>'t' = 'wil' and coalesce(o.customer->>'wilaya_no','') = r->>'v')
-      or (r->>'t' = 'src' and coalesce(o.source,'web') = r->>'v')) then
-      return (r->>'uid')::uuid;
+    if (r->>'t' in ('wil','src','pid') and exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(r->'vs') = 'array' then r->'vs' else jsonb_build_array(r->>'v') end) val where
+           (r->>'t' = 'wil' and coalesce(o.customer->>'wilaya_no','') = val)
+        or (r->>'t' = 'src' and (case when val = 'lp' then exists (select 1 from jsonb_array_elements(case when jsonb_typeof(o.items) = 'array' then o.items else '[]'::jsonb end) it where coalesce(it->>'lp','') <> '')
+                                      else coalesce(o.source,'retail') = val end))
+        or (r->>'t' = 'pid' and exists (select 1 from jsonb_array_elements(case when jsonb_typeof(o.items) = 'array' then o.items else '[]'::jsonb end) it where it->>'id' = val))))
+      or (r->>'t' = 'tot' and (r->>'v') ~ '^[0-9]+$' and coalesce(o.total,0) > (r->>'v')::int) then
+      select e into pick from public.team_eligible(st) e
+        where e is distinct from skip and e::text in (select jsonb_array_elements_text(case when jsonb_typeof(r->'uids') = 'array' then r->'uids' else jsonb_build_array(r->>'uid') end))
+        order by (select count(*) from public.orders x where x.store_id = st and x.assigned_to = e and x.status = 'new'), random() limit 1;
+      if pick is not null then return pick; end if;
     end if;
   end loop;
   mode := coalesce(cfg->>'mode', 'none');
