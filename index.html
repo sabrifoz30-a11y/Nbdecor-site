@@ -1016,7 +1016,7 @@ render();
     if(/FBAN|FBAV|FB_IAB|Instagram/.test(ua))return "تطبيق فيسبوك / إنستغرام";
     if(/facebook|fb\.|instagram/.test(r))return "فيسبوك / إنستغرام";if(/tiktok/.test(r))return "تيك توك";if(/google/.test(r))return "غوغل";
     if(/whatsapp|wa\.me/.test(r)||/WhatsApp/.test(ua))return "واتساب";if(us)return us;if(r&&r!==location.hostname)return r;return "مباشر"}
-  TK("visit",{ch:/[?&]ch=1/.test(location.search)?1:undefined,src:src(),dev:innerWidth<768?"هاتف":"كمبيوتر",cmp:new URLSearchParams(location.search).get("utm_campaign")||undefined});
+  TK("visit",{ch:/[?&]ch=1/.test(location.search)?1:undefined,src:src(),dev:innerWidth<768?"هاتف":"كمبيوتر",cmp:new URLSearchParams(location.search).get("utm_campaign")||undefined,ad:new URLSearchParams(location.search).get("utm_content")||undefined});
   app.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-act],#send,.helpfab");if(!b)return;
     if(b.id==="send"){var er=[];try{er=formErrors().map(function(x){return x[0]})}catch(x){}TK("send",{errs:er,v:Math.round(grandTotal())})}
     else if(b.classList.contains("helpfab"))TK("help",{});
