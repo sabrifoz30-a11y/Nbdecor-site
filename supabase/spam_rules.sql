@@ -39,6 +39,8 @@ begin
   end loop;
   if ph is not null and jsonb_typeof(sp->'allow') = 'array' and exists (select 1 from jsonb_array_elements_text(sp->'allow') x where public.dz_phone(x) = ph) then allow := 'رقم موثوق'; end if;
   if new.dev is not null and jsonb_typeof(sp->'trust') = 'array' and exists (select 1 from jsonb_array_elements_text(sp->'trust') x where x = new.dev) then allow := 'جهاز الفريق'; end if;
+  -- blocked device (after allow checks so it wins)
+  if new.dev is not null and jsonb_typeof(sp->'blockDev') = 'array' and exists (select 1 from jsonb_array_elements_text(sp->'blockDev') x where x = new.dev) then fl := fl || jsonb_build_array(jsonb_build_object('k','black','t','جهاز محظور')); allow := null; end if;
   if jsonb_array_length(fl) > 0 then new.flags := coalesce(new.flags,'[]'::jsonb) || fl; end if;
   if allow is not null then new.rmeta := coalesce(new.rmeta,'{}'::jsonb) || jsonb_build_object('notspam', true, 'allow', allow); end if;
   return new;
