@@ -257,9 +257,9 @@ div.f{display:grid;gap:6px;font-size:13.5px;font-weight:500}.xwsh .f{margin-bott
 .stpb{display:grid;gap:14px;padding:0 18px 6px;border-top:1px solid #eef0ef;padding-top:16px}.stpb .sxbar{margin-bottom:12px}
 .stsub{font-weight:700;margin-top:4px}.stsub small{font-weight:400;color:#8a9391;font-size:12px}.stok{color:#1a7f45!important}
 .stlink{border:0;background:none;color:#c0392b;font:inherit;font-size:14px;justify-self:start;padding:0;cursor:pointer;text-decoration:underline}
-.stsoon{color:#6b7472}.stsoon b{color:#0f1716}
+.stxp{display:flex;align-items:center;gap:10px;border:1px solid #e6e8e7;border-radius:16px;padding:10px 12px}.stxp>span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}.stxp small{color:#6b7472;font-size:12px;overflow-wrap:anywhere}.stxp .stpi{width:34px;height:34px;font-size:15px}.stxlist{display:grid;gap:2px;max-height:300px;overflow:auto}.tmsh .sxf{margin-bottom:12px}.stsoon{color:#6b7472}.stsoon b{color:#0f1716}
 .stdom{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stdom span{flex:1;min-width:0;overflow-wrap:anywhere;background:#f6f7f7;border-radius:12px;padding:10px 12px;font-size:15px}
-</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="176";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
+</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="177";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
 </head><body>
 <div id="app"><div class="empty">جارٍ التحميل…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -2573,12 +2573,13 @@ function stPx(){var st=S.settings,c=S.capi||{},t=S.ttapi||{},sn=S.snapi||{};
     stFld("st-gtm","مدير وسوم جوجل",st.gtmId,"GTM-XXXXXXX",true)+
     '<div class="stinfo"><ul><li>استعمل مدير الوسوم فقط إذا كنت تعرف كيف تضبطه.</li><li>لا تضع نفس البكسل في مدير الوسوم وهنا معاً، وإلا تُحسب الأحداث مرتين.</li><li>المتجر يرسل إلى dataLayer الأحداث: view_item، add_to_cart، begin_checkout، purchase.</li></ul></div>'+
     '<div class="sxbar"><button class="rpbtn" data-act="stclose" data-v="ga">إلغاء</button><button class="rpbtn dark" data-act="stpxsave" data-v="ga">حفظ</button></div>')+
-  '<section class="rpcard stc stsoon"><b>بكسلات أخرى وكتالوج المنتجات</b><small>بكسل خاص بمسوّق لمنتجات معيّنة، ورابط كتالوج (Feed) لميتا وتيك توك: قريباً.</small></section>'}
+  stCard("oth","بكسلات أخرى","بكسل خاص بمسوّق، لمنتجات تختارها",null,stOth())+
+  '<section class="rpcard stc stsoon"><b>كتالوج المنتجات (Feed)</b><small>رابط كتالوج لميتا وتيك توك: قريباً.</small></section>'}
 function stDom(){var u=shopUrlOf(S.store);return '<section class="rpcard stc"><h2>رابط متجرك</h2><div class="stdom"><span dir="ltr">'+esc(u.replace(/^https:\/\//,""))+'</span><button class="rpbtn sm" data-act="stcopy" data-v="'+esc(u)+'">نسخ</button><a class="rpbtn sm" href="'+esc(u)+'" target="_blank" rel="noopener">فتح</a></div><small class="meta">هذا الرابط تضعه في إعلاناتك وفي البايو.</small></section>'+
   '<section class="rpcard stc stsoon"><b>ربط نطاق خاص (مثل www.monshop.com)</b><small>قريباً من هنا. إذا عندك نطاق الآن، تواصل معنا ونربطه لك.</small></section>'}
-function stSheet(){var a=stS();if(!a.ask)return '';return '<div class="rosh-bg" data-act="stno"></div><div class="rosh xwsh tmsh" role="dialog"><div class="xwbody"><h2>حذف الـ Token؟</h2><p class="meta">تتوقف الأحداث من الخادم لهذه المنصّة حتى تضع Token جديداً.</p></div><div class="xwbtns"><button class="rpbtn" data-act="stno">إلغاء</button><button class="rpbtn dark" data-act="stdelok">حذف</button></div></div>'}
+function stSheet(){var a=stS();if(a.xp)return stXpSheet();if(!a.ask)return '';return '<div class="rosh-bg" data-act="stno"></div><div class="rosh xwsh tmsh" role="dialog"><div class="xwbody"><h2>حذف الـ Token؟</h2><p class="meta">تتوقف الأحداث من الخادم لهذه المنصّة حتى تضع Token جديداً.</p></div><div class="xwbtns"><button class="rpbtn" data-act="stno">إلغاء</button><button class="rpbtn dark" data-act="stdelok">حذف</button></div></div>'}
 async function stLoadSec(){var r=await Promise.all([sb.rpc("secret_status",{k:"fb_capi_token"}),sb.rpc("secret_status",{k:"tt_events_token"}),sb.rpc("secret_status",{k:"snap_capi_token"})]);S.capi=r[0].data||{};S.ttapi=r[1].data||{};S.snapi=r[2].data||{}}
-async function stClick(a,b){var x=stS();
+async function stClick(a,b){var x=stS();if(await stXpClick(a,b))return true;
   if(a==="sttab"){x.tab=b.dataset.v;x.ask=null;render();if(x.tab==="px"){await stLoadSec();render()}return true}
   if(a==="stsw"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");return true}
   if(a==="stopen"){x.open[b.dataset.v]=!x.open[b.dataset.v];render();return true}
@@ -2602,6 +2603,48 @@ async function stClick(a,b){var x=stS();
     if(tok){var r3=await sb.rpc("set_secret",{k:tk,v:tok});if(r3.error){toast("تعذّر حفظ الـ Token: "+r3.error.message);return true}}
     var e3=await saveSettingsPatch(pt2);if(e3){toast("تعذّر الحفظ");return true}if(tok)await stLoadSec();x.open[w]=false;render();toast(tok?"✅ حُفظ، والـ Token مخفي":"✅ حُفظ");return true}
   return false}
+var ST_XPL={meta:"ميتا",tt:"تيك توك"};
+function stXpList(){return (S.settings.xpx||[]).filter(function(x){return x&&x.px})}
+function stOth(){var L=stXpList();
+  return (L.length?L.map(function(x,i){var n=x.all?'كل المنتجات':(x.refs||[]).length+' منتج';return '<div class="stxp"><span class="stpi stpi-'+x.plat+'">'+(x.plat==="tt"?"♪":"f")+'</span><span><b>'+esc(x.name||"بدون اسم")+'</b><small>'+ST_XPL[x.plat]+' · <span dir="ltr">'+esc(x.px)+'</span> · '+n+'</small></span><em class="stst'+(x.on!==false?' on':'')+'">'+(x.on!==false?'مفعّل':'موقوف')+'</em><button class="rpbtn sm" data-act="stxed" data-v="'+i+'">تعديل</button></div>'}).join(""):'<p class="meta" style="margin:0">ما كاين حتى بكسل. زيد بكسل لمسوّق، ويوصلو غير أحداث المنتجات اللي تختارها.</p>')+
+  '<button class="rpbtn" data-act="stxnew">+ إضافة بكسل</button>'}
+function stXpSync(){var w=stS().xp;if(!w)return;var a=document.getElementById("sx-name"),b=document.getElementById("sx-px"),q=document.getElementById("sx-q");if(a)w.name=a.value;if(b)w.px=b.value;if(q)w.q=q.value}
+function stXpRows(){var w=stS().xp,q=String(w.q||"").trim().toLowerCase(),P=(S.products||[]).filter(function(p){return p&&p.ref&&(!q||String(p.name||"").toLowerCase().indexOf(q)>=0||String(p.ref).toLowerCase().indexOf(q)>=0)});
+  if(!S.products)return '<p class="meta">جارٍ تحميل المنتجات…</p>';if(!P.length)return '<p class="meta">ما كاين حتى منتج.</p>';
+  return P.map(function(p){var on=!!w.refs[p.ref];return '<button class="tmck'+(on?' on':'')+'" data-act="stxck" data-v="'+esc(p.ref)+'"><span class="xwcb">'+(on?'✓':'')+'</span><span><b>'+esc(p.name||p.ref)+'</b><small dir="ltr">'+esc(p.ref)+'</small></span></button>'}).join("")}
+function stXpSheet(){var w=stS().xp;if(!w)return '';var n=Object.keys(w.refs).length;
+  if(w.del)return '<div class="rosh-bg" data-act="stxno"></div><div class="rosh xwsh tmsh" role="dialog"><div class="xwbody"><h2>حذف بكسل «'+esc(w.name||"")+'»؟</h2><p class="meta">ما يبقاش يوصلو حتى حدث من المتجر.</p></div><div class="xwbtns"><button class="rpbtn" data-act="stxdelno">إلغاء</button><button class="rpbtn dark" data-act="stxdelok">حذف</button></div></div>';
+  return '<div class="rosh-bg" data-act="stxno"></div><div class="rosh xwsh tmsh" role="dialog"><div class="xwbody"><h2>'+(w.i>=0?'تعديل البكسل':'إضافة بكسل')+'</h2>'+
+  '<label class="sxf"><span>اسم المسوّق أو الحملة</span><input id="sx-name" value="'+esc(w.name||"")+'" placeholder="مثال: أمين – حملة المزهريات"></label>'+
+  '<div class="sxf"><span>المنصّة</span><div class="stseg">'+[["meta","ميتا"],["tt","تيك توك"]].map(function(x){return '<button type="button" data-act="stxplat" data-v="'+x[0]+'" aria-pressed="'+(w.plat===x[0])+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
+  '<label class="sxf"><span>معرّف البكسل</span><input id="sx-px" dir="ltr" autocomplete="off" value="'+esc(w.px||"")+'" placeholder="'+(w.plat==="tt"?'CABC1234DEF5678GHIJ':'123456789012345')+'"></label>'+
+  stTog("sx-on","مفعّل","",w.on!==false)+
+  '<div class="sxf"><span>المنتجات</span><div class="stseg">'+[["1","كل المنتجات"],["0","منتجات محدّدة"]].map(function(x){return '<button type="button" data-act="stxall" data-v="'+x[0]+'" aria-pressed="'+(!!w.all===(x[0]==="1"))+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
+  (w.all?'':'<label class="xwsrch"><input id="sx-q" type="search" placeholder="ابحث عن منتج" value="'+esc(w.q||"")+'"></label><small class="meta">'+n+' منتج مختار</small><div class="stxlist" id="sx-list">'+stXpRows()+'</div>')+
+  '<div class="stinfo">يوصل لهاذ البكسل غير: زيارة المنتج، الإضافة إلى السلة، والشراء'+(w.all?'':' تاع المنتجات المختارة')+'. البكسل الرئيسي تاعك يبقى يوصلو كلش.</div>'+
+  (w.i>=0?'<button class="stlink" data-act="stxdel">حذف هاذ البكسل</button>':'')+
+  '</div><div class="xwbtns"><button class="rpbtn" data-act="stxno">إلغاء</button><button class="rpbtn dark" data-act="stxsave">حفظ</button></div></div>'}
+async function stXpClick(a,b){var x=stS(),w=x.xp;
+  if(a==="stxnew"||a==="stxed"){var i=a==="stxed"?+b.dataset.v:-1,o=i>=0?stXpList()[i]:{plat:"meta",on:true,all:false,refs:[]};var r={};(o.refs||[]).forEach(function(k){r[k]=1});x.xp={i:i,name:o.name||"",plat:o.plat||"meta",px:o.px||"",on:o.on!==false,all:!!o.all,refs:r,q:""};render();if(!S.products){await loadProducts();render()}return true}
+  if(!w)return false;stXpSync();
+  if(a==="stxno"){x.xp=null;render();return true}
+  if(a==="stxplat"){w.plat=b.dataset.v;w.on=stSwOn("sx-on");render();return true}
+  if(a==="stxall"){w.all=b.dataset.v==="1";w.on=stSwOn("sx-on");render();return true}
+  if(a==="stxck"){var k=b.dataset.v;if(w.refs[k])delete w.refs[k];else w.refs[k]=1;w.on=stSwOn("sx-on");render();return true}
+  if(a==="stxdel"){w.del=true;render();return true}
+  if(a==="stxdelno"){w.del=false;render();return true}
+  if(a==="stxdelok"||a==="stxsave"){var L=stXpList().slice();
+    if(a==="stxsave"){var px=w.plat==="tt"?String(w.px).toUpperCase().replace(/[^A-Z0-9]/g,""):String(w.px).replace(/\D/g,"");
+      if(!String(w.name).trim()){toast("اكتب اسم المسوّق أو الحملة");return true}
+      if(w.plat==="meta"&&(px.length<14||px.length>17)){toast("معرّف بكسل ميتا رقم من 15 أو 16 خانة");return true}
+      if(w.plat==="tt"&&(px.length<15||px.length>30)){toast("معرّف بكسل تيك توك غير صحيح");return true}
+      var main=w.plat==="tt"?String(S.settings.ttPixel||"").toUpperCase():String(S.settings.fbPixel||"");if(px===main){toast("هاذا هو البكسل الرئيسي تاعك، ما يلزمش تزيدو هنا");return true}
+      var refs=Object.keys(w.refs);if(!w.all&&!refs.length){toast("اختار منتج واحد على الأقل");return true}
+      var it={name:String(w.name).trim(),plat:w.plat,px:px,on:stSwOn("sx-on"),all:!!w.all,refs:w.all?[]:refs};if(w.i>=0)L[w.i]=it;else L.push(it)}
+    else L.splice(w.i,1);
+    var e=await saveSettingsPatch({xpx:L});if(e){toast("تعذّر الحفظ");return true}x.xp=null;x.open.oth=true;render();toast(a==="stxsave"?"✅ حُفظ البكسل":"حُذف البكسل");return true}
+  return false}
+addEventListener("input",function(e){var t=e.target;if(!t||t.id!=="sx-q")return;var w=stS().xp;if(!w)return;w.q=t.value;var l=document.getElementById("sx-list");if(l)l.innerHTML=stXpRows()});
 /* ===== customers ===== */
 function nPhone(p){var d=String(p||"").replace(/\D/g,"");return d.length>=9?"0"+d.slice(-9):""}
 var SLEEP_DAYS=45;
