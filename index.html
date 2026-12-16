@@ -398,7 +398,7 @@ var SB_URL="https://zlrqyramobfdyqikugut.supabase.co",SB_KEY="eyJhbGciOiJIUzI1Ni
 (async function(){
   var h={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};
   try{
-    var r=await Promise.all([fetch(SB_URL+"/rest/v1/settings?select=data&store_id=eq."+STORE,{headers:h}).then(function(x){return x.json()}),fetch(SB_URL+"/rest/v1/products?select=data&order=ref&store_id=eq."+STORE,{headers:h}).then(function(x){return x.json()})]);
+    var r=await Promise.all([fetch(SB_URL+"/rest/v1/rpc/public_settings",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},h),body:JSON.stringify({st:STORE})}).then(function(x){return x.ok?x.json():null}).then(function(j){if(j&&typeof j==="object"&&!Array.isArray(j))return [{data:j}];return fetch(SB_URL+"/rest/v1/settings?select=data&store_id=eq."+STORE,{headers:h}).then(function(x){return x.json()})}).catch(function(){return []}),fetch(SB_URL+"/rest/v1/products?select=data&order=ref&store_id=eq."+STORE,{headers:h}).then(function(x){return x.json()})]);
     var d={shop:(r[0][0]||{}).data||{},products:r[1].map(function(x){return x.data}).filter(function(p){return p&&!p.hidden})};
     var fr=d.shop.forceRev;if(fr){var seen=null;try{seen=localStorage.getItem("nb-rev")}catch(e){}if(seen!==fr){try{localStorage.setItem("nb-rev",fr)}catch(e){}if(seen!==null){try{if(window.caches){var ks=await caches.keys();for(var ci=0;ci<ks.length;ci++)await caches.delete(ks[ci])}}catch(e){}location.replace(location.pathname+"?"+(STORE!=="nbdecor"?"s="+STORE+"&":"")+"r="+Date.now().toString(36));return}}}
     document.getElementById("shop-data").textContent=JSON.stringify(d);

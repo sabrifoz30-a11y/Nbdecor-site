@@ -307,7 +307,7 @@ div.f{display:grid;gap:6px;font-size:13.5px;font-weight:500}.xwsh .f{margin-bott
 .rfesw{cursor:default}.rfereset{margin-top:8px;justify-content:center}
 .rfe .rtein .rel{margin-top:6px;font-weight:700}
 .rfeask{z-index:70}.rfeaskbg{z-index:69}
-</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="182";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
+</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="183";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
 </head><body>
 <div id="app"><div class="empty">جارٍ التحميل…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -2070,7 +2070,7 @@ async function bordPick(file){var id=S.open;var blob=await shrink(file,1800);S.b
 /* ===== staff accounts (owner creates workers) ===== */
 var WROLES=["confirmer","preparer","packer","driver"];
 function loginId(v){v=String(v||"").trim();if(v.indexOf("@")>-1)return v;var d=v.replace(/\D/g,"");return "0"+d.slice(-9)+"@nbdecor.invalid"}
-function genPass(){var c="23456789",s="";for(var i=0;i<6;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s}
+function genPass(){var c="abcdefghjkmnpqrstuvwxyz23456789",s="";for(var i=0;i<8;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s}
 function staffLink(){return location.origin+location.pathname}
 function newStaffView(){var n=S.newStaff;
   if(n.done)return '<main class="wrap page"><h1>✅ أُنشئ الحساب</h1><div class="panel"><p style="margin:0">أعطِ هذه المعلومات لـ <b>'+esc(n.name)+'</b>:</p><div class="dinfo"><div><span>الرابط</span><b dir="ltr" style="font-size:13px">'+esc(staffLink())+'</b>'+copyBtn(staffLink())+'</div><div><span>رقم الهاتف</span><b dir="ltr">'+esc(n.phone)+'</b>'+copyBtn(n.phone)+'</div><div class="big"><span>كلمة السر</span><b dir="ltr">'+esc(n.pass)+'</b>'+copyBtn(n.pass)+'</div><div><span>الدور</span><b>'+ROLE[n.role]+'</b></div></div>'+
@@ -2079,7 +2079,7 @@ function newStaffView(){var n=S.newStaff;
   '<label class="f">الاسم<input id="ns-name" required value="'+esc(n.name||"")+'"></label>'+
   '<label class="f">رقم الهاتف <span class="meta">يدخل به العامل</span><input id="ns-phone" type="tel" dir="ltr" required inputmode="tel" placeholder="05XX XX XX XX" value="'+esc(n.phone||"")+'"></label>'+
   '<label class="f">الدور<select id="ns-role">'+WROLES.map(function(r){return '<option value="'+r+'"'+(n.role===r?" selected":"")+'>'+ROLE[r]+'</option>'}).join("")+'</select></label>'+
-  '<label class="f">كلمة السر<div class="pw"><input id="ns-pass" dir="ltr" required minlength="6" autocomplete="off" value="'+esc(n.pass||genPass())+'"><button type="button" class="x" data-act="nsgen">توليد</button></div></label><span class="meta">6 أحرف أو أرقام على الأقل. اخترنا لك واحدة، ويمكنك تغييرها.</span>'+
+  '<label class="f">كلمة السر<div class="pw"><input id="ns-pass" dir="ltr" required minlength="8" autocomplete="off" value="'+esc(n.pass||genPass())+'"><button type="button" class="x" data-act="nsgen">توليد</button></div></label><span class="meta">8 أحرف أو أرقام على الأقل. اخترنا لك واحدة، ويمكنك تغييرها.</span>'+
   (S.err?'<div class="err">'+esc(S.err)+'</div>':'')+'<button class="btn btn-main"'+(S.busy?" disabled":"")+'>'+(S.busy?"جارٍ الإنشاء…":"إنشاء الحساب")+'</button></form></main>'}
 function staffView(){if(S.newStaff)return newStaffView();var st=S.staffSt||{};
   return '<main class="wrap page"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>المستخدمين</h1><button class="btn btn-main" data-act="nsnew">+ إضافة عامل</button></div><div class="panel">'+(S.staff.length?S.staff.map(function(u){var x=st[u.id]||{},me=u.id===S.user.id,off=x.banned;
@@ -2094,7 +2094,7 @@ async function staffClick(a,b){
   if(a==="nsback"){S.newStaff=null;S.err="";render();return true}
   if(a==="nsgen"){document.getElementById("ns-pass").value=genPass();return true}
   if(a==="spw"){S.pwFor=b.dataset.id;render();return true}
-  if(a==="spwsave"){var id=b.dataset.id,v=document.getElementById("pw-"+id).value.trim();if(v.length<6){toast("كلمة السر 6 أحرف على الأقل");return true}
+  if(a==="spwsave"){var id=b.dataset.id,v=document.getElementById("pw-"+id).value.trim();if(v.length<8){toast("كلمة السر 8 أحرف على الأقل");return true}
     var r=await sb.rpc("admin_set_password",{uid:id,p_password:v});if(r.error){toast("تعذّر الحفظ: "+r.error.message);return true}
     var u=S.staff.find(function(x){return x.id===id});S.pwFor=null;render();toast("تغيّرت كلمة السر");
     if(u&&u.phone&&confirm("أرسل كلمة السر الجديدة لـ "+u.name+" في واتساب؟"))window.open("https://wa.me/"+waNum(u.phone)+"?text="+encodeURIComponent("كلمة السر الجديدة لحسابك في لوحة "+(S.storeName||"المتجر")+": "+v),"_blank","noopener");return true}
@@ -2103,7 +2103,7 @@ async function staffClick(a,b){
   if(a==="sactive"){var id3=b.dataset.id,role=document.getElementById("re-"+id3).value;var r3=await sb.rpc("admin_set_active",{uid:id3,active:true,p_role:role});if(r3.error){toast("تعذّر: "+r3.error.message);return true}await loadStaff();await loadStaffSt();render();toast("فُعّل الحساب");return true}
   return false}
 async function createStaff(f){var n={name:f.querySelector("#ns-name").value.trim(),phone:f.querySelector("#ns-phone").value.replace(/\D/g,""),role:f.querySelector("#ns-role").value,pass:f.querySelector("#ns-pass").value.trim()};
-  S.newStaff=n;S.err="";if(n.phone.length<9){S.err="رقم الهاتف غير صحيح";render();return}if(n.pass.length<6){S.err="كلمة السر 6 أحرف على الأقل";render();return}
+  S.newStaff=n;S.err="";if(n.phone.length<9){S.err="رقم الهاتف غير صحيح";render();return}if(n.pass.length<8){S.err="كلمة السر 8 أحرف على الأقل";render();return}
   n.phone="0"+n.phone.slice(-9);S.busy=true;render();var r=await sb.rpc("admin_create_staff",{p_name:n.name,p_phone:n.phone,p_role:n.role,p_password:n.pass});S.busy=false;
   if(r.error){S.err=/phone exists/.test(r.error.message)?"يوجد حساب بهذا الرقم من قبل":"تعذّر الإنشاء: "+r.error.message;render();return}
   n.done=true;await loadStaff();await loadStaffSt();render()}
@@ -2168,7 +2168,7 @@ function tmSheets(){if(S.tmInv)return tmInvSheet();var u=S.tmFor&&tmU(S.tmFor);
     (hs.length?'<div class="tmhist"><small>دفعات هذا الشهر</small>'+hs.map(function(h){return '<div><span dir="ltr">'+esc(String(h.at).slice(0,10))+'</span><span>'+esc(h.note||"")+'</span><b>'+roMoney(+h.amount||0)+'</b></div>'}).join("")+'</div>':''),"tmpayok","تسجيل الدفع")}}
   if(S.tmSal&&u)return tmSh("الراتب الشهري",'<div class="tmwho">'+tmAv(u)+'<span><b>'+esc(u.name||"")+'</b></span></div><label class="f">الراتب في الشهر<span class="xpin"><input id="tm-sal" type="number" inputmode="numeric" min="0" value="'+(+tmM(u.id).salary||"")+'"><em>دج</em></span></label><small class="xwhint">يبان فقط عندك. العضو ما يشوفوش.</small>',"tmsalok","حفظ");
   if(S.tmRole&&u){var off=tmSt(u)==="off";return tmSh(off?"تفعيل الحساب":"تغيير الدور",'<div class="tmwho">'+tmAv(u)+'<span><b>'+esc(u.name||"")+'</b></span></div><div class="rosh-l">'+WROLES.map(function(r){return '<button data-act="tmrolev" data-v="'+r+'" aria-pressed="'+(S.tmRole===r)+'"><span><b>'+TM_ROLE[r]+'</b><small class="meta"> · '+TM_RDESC[r]+'</small></span></button>'}).join("")+'</div>',"tmroleok",off?"تفعيل":"حفظ",!WROLES.includes(S.tmRole))}
-  if(S.tmPw&&u)return tmSh("تغيير كلمة السر",'<div class="tmwho">'+tmAv(u)+'<span><b>'+esc(u.name||"")+'</b></span></div><label class="f">كلمة السر الجديدة<div class="pw"><input id="tm-pw" dir="ltr" minlength="6" autocomplete="off" value="'+esc(S.tmPw)+'"><button type="button" class="rpbtn sm" data-act="tmpwgen">توليد</button></div></label><small class="xwhint">6 أحرف أو أرقام على الأقل.</small>',"tmpwok","حفظ");
+  if(S.tmPw&&u)return tmSh("تغيير كلمة السر",'<div class="tmwho">'+tmAv(u)+'<span><b>'+esc(u.name||"")+'</b></span></div><label class="f">كلمة السر الجديدة<div class="pw"><input id="tm-pw" dir="ltr" minlength="8" autocomplete="off" value="'+esc(S.tmPw)+'"><button type="button" class="rpbtn sm" data-act="tmpwgen">توليد</button></div></label><small class="xwhint">8 أحرف أو أرقام على الأقل.</small>',"tmpwok","حفظ");
   if(S.tmStop&&u)return tmSh("إيقاف حساب "+(u.name||"")+"؟",'<p class="meta">ما يقدرش يدخل للوحة بعد الإيقاف، والطلبات تاعو تبقى. تقدر تفعّلو من بعد.</p>',"tmstopok","إيقاف الحساب");
   if(S.tmMenu&&u){var s=tmSt(u),me=u.id===S.user.id,own=u.role==="owner",r=tmM(u.id).recv,it=function(a,t){return '<button data-act="'+a+'"><span>'+t+'</span></button>'};
     return tmSh(u.name||"عضو",'<div class="rosh-l">'+it("tmsal","تعديل الراتب")+(tmCanRecv(u)&&s==="on"?'<button class="tmtg" data-act="tmrecv" data-id="'+u.id+'" aria-pressed="'+!!r+'"><span><b>يستلم الطلبات الجديدة</b></span><i></i></button>':'')+
@@ -2185,7 +2185,7 @@ function tmInvSheet(){var n=S.tmInv;
   return tmSh("دعوة عضو فريق",'<label class="f">الاسم<input id="tm-iname" value="'+esc(n.name||"")+'"></label><label class="f">رقم الهاتف <small class="meta">يدخل به العضو</small><input id="tm-iphone" type="tel" dir="ltr" inputmode="tel" placeholder="05XX XX XX XX" value="'+esc(n.phone||"")+'"></label>'+
   '<div class="f"><span>الدور</span><div class="rosh-l">'+WROLES.map(function(r){return '<button data-act="tmirole" data-v="'+r+'" aria-pressed="'+(n.role===r)+'"><span><b>'+TM_ROLE[r]+'</b><small class="meta"> · '+TM_RDESC[r]+'</small></span></button>'}).join("")+'</div></div>'+
   '<label class="f">الراتب الشهري (اختياري)<span class="xpin"><input id="tm-isal" type="number" inputmode="numeric" min="0" value="'+esc(n.sal||"")+'"><em>دج</em></span></label>'+
-  '<label class="f">كلمة السر<div class="pw"><input id="tm-ipass" dir="ltr" minlength="6" autocomplete="off" value="'+esc(n.pass)+'"><button type="button" class="rpbtn sm" data-act="tmigen">توليد</button></div></label>',"tminvok","إنشاء الحساب")}
+  '<label class="f">كلمة السر<div class="pw"><input id="tm-ipass" dir="ltr" minlength="8" autocomplete="off" value="'+esc(n.pass)+'"><button type="button" class="rpbtn sm" data-act="tmigen">توليد</button></div></label>',"tminvok","إنشاء الحساب")}
 function tmGrabInv(){var n=S.tmInv,g=function(i){var e=document.getElementById(i);return e?e.value:null};if(!n||n.done)return;["name","phone","pass","sal"].forEach(function(k){var v=g("tm-i"+(k==="name"?"name":k==="phone"?"phone":k==="pass"?"pass":"sal"));if(v!=null)n[k]=v})}
 function tmAsgSheet(){var o=(S.orders||[]).find(function(x){return x.id===S.tmAsg});if(!o)return "";var R=tmRecvers();
   return '<div class="rosh-bg" data-act="tmasgx"></div><div class="rosh" role="dialog" aria-label="تعيين الطلب"><span class="rosh-h"></span><h2>تعيين الطلب <span dir="ltr">#'+o.id+'</span></h2><div class="rosh-l">'+R.map(function(u){return '<button data-act="tmasgv" data-v="'+u.id+'" aria-pressed="'+(o.assigned_to===u.id)+'"'+(S.busy?' disabled':'')+'>'+tmAv(u)+'<span>'+esc(u.name||"")+(tmM(u.id).recv?'':' <small class="meta">· لا يستلم</small>')+'</span></button>'}).join("")+'<button data-act="tmasgv" data-v="" aria-pressed="'+!o.assigned_to+'"'+(S.busy?' disabled':'')+'><span>بدون مسؤول</span></button></div><button class="rpbtn rosh-x" data-act="tmasgx">إلغاء</button></div>'}
@@ -2201,7 +2201,7 @@ async function tmClick(a,b){var u;
   if(a==="tminv"){S.tmInv={role:"confirmer",pass:genPass()};S.err="";render();return true}
   if(a==="tmirole"){tmGrabInv();S.tmInv.role=b.dataset.v;render();return true}
   if(a==="tmigen"){var pe=document.getElementById("tm-ipass");if(pe)pe.value=genPass();return true}
-  if(a==="tminvok"){tmGrabInv();var n=S.tmInv,ph=String(n.phone||"").replace(/\D/g,"");S.err="";if(!String(n.name||"").trim())S.err="اكتب الاسم";else if(ph.length<9)S.err="رقم الهاتف غير صحيح";else if(String(n.pass||"").trim().length<6)S.err="كلمة السر 6 أحرف على الأقل";if(S.err){render();return true}
+  if(a==="tminvok"){tmGrabInv();var n=S.tmInv,ph=String(n.phone||"").replace(/\D/g,"");S.err="";if(!String(n.name||"").trim())S.err="اكتب الاسم";else if(ph.length<9)S.err="رقم الهاتف غير صحيح";else if(String(n.pass||"").trim().length<8)S.err="كلمة السر 8 أحرف على الأقل";if(S.err){render();return true}
     n.name=n.name.trim();n.phone="0"+ph.slice(-9);n.pass=n.pass.trim();S.busy=true;render();var rc=await sb.rpc("admin_create_staff",{p_name:n.name,p_phone:n.phone,p_role:n.role,p_password:n.pass});S.busy=false;
     if(rc.error){S.err=/phone exists/.test(rc.error.message)?"يوجد حساب بهذا الرقم من قبل":"تعذّر الإنشاء: "+rc.error.message;render();return true}
     if(rc.data&&(+n.sal>0||n.role==="confirmer"))await tmSaveM(rc.data,{salary:Math.max(0,Math.round(+n.sal||0)),recv:n.role==="confirmer"});n.done=true;await loadStaff();await loadStaffSt().catch(function(){});render();return true}
@@ -2219,7 +2219,7 @@ async function tmClick(a,b){var u;
     if(rr.error){toast("تعذّر الحفظ");render();return true}if(S.tmRole!=="confirmer"&&tmM(u.id).recv)await tmSaveM(u.id,{recv:false});await loadStaff();await loadStaffSt().catch(function(){});S.tmRole=null;S.tmFor=null;render();toast("✅ حُفظ الدور");return true}
   if(a==="tmpw"){S.tmMenu=null;S.tmPw=genPass();render();return true}
   if(a==="tmpwgen"){var pw=document.getElementById("tm-pw");if(pw)pw.value=genPass();return true}
-  if(a==="tmpwok"){u=tmU(S.tmFor);var v=((document.getElementById("tm-pw")||{}).value||"").trim();if(!u)return true;if(v.length<6){S.err="كلمة السر 6 أحرف على الأقل";S.tmPw=v||" ";render();return true}
+  if(a==="tmpwok"){u=tmU(S.tmFor);var v=((document.getElementById("tm-pw")||{}).value||"").trim();if(!u)return true;if(v.length<8){S.err="كلمة السر 8 أحرف على الأقل";S.tmPw=v||" ";render();return true}
     var rp=await sb.rpc("admin_set_password",{uid:u.id,p_password:v});if(rp.error){toast("تعذّر الحفظ");return true}S.tmPw=null;S.tmFor=null;S.err="";render();toast("✅ تبدّلت كلمة السر");
     if(u.phone)window.open("https://wa.me/"+waNum(u.phone)+"?text="+encodeURIComponent("كلمة السر الجديدة لحسابك في لوحة "+(S.storeName||"المتجر")+": "+v),"_blank","noopener");return true}
   if(a==="tmstop"){S.tmMenu=null;S.tmStop=true;render();return true}
