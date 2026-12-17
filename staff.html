@@ -323,7 +323,7 @@ div.f{display:grid;gap:6px;font-size:13.5px;font-weight:500}.xwsh .f{margin-bott
 .rfesw{cursor:default}.rfereset{margin-top:8px;justify-content:center}
 .rfe .rtein .rel{margin-top:6px;font-weight:700}
 .rfeask{z-index:70}.rfeaskbg{z-index:69}
-</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="188";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
+</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="189";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
 </head><body>
 <div id="app"><div class="empty">جارٍ التحميل…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -3479,14 +3479,15 @@ async function tgWait(rid){for(var i=0;i<20;i++){await new Promise(function(z){s
 function tgErr(m){m=String(m||"");return /no token/.test(m)?"احفظ رمز البوت أولاً":/no chat/.test(m)?"اختر المجموعة أولاً":/Unauthorized/i.test(m)?"رمز البوت غير صحيح، انسخه من جديد من BotFather":/chat not found/i.test(m)?"لم أجد المجموعة، أعد البحث واخترها من جديد":/kicked|not a member/i.test(m)?"البوت ليس داخل المجموعة، أضفه من جديد":/upgraded to a supergroup/i.test(m)?"تغيّر رقم المجموعة، أعد البحث واخترها من جديد":m}
 /* ===== publish product to Telegram channel ===== */
 function tgpN(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function tgpK(n){var c=Math.round((+n||0)*100);if(c<1000)return c+" سنتيم";var k=Math.round(c/100)/10;return String(k)+" ألف"}
 function tgpPr(n){return tgpN(n)+" دج · "+tgpN(Math.round(n*100))+" سنتيم"}
 function tgpImgs(p){var l=(p.imgs||[]).map(function(x){return x&&x.u}).filter(Boolean);if(p.img&&l.indexOf(p.img)<0)l.unshift(p.img);return l}
 function tgpLink(p){var u=shopUrlOf(S.store||"");return u+(u.indexOf("?")>-1?"&":"?")+"p="+encodeURIComponent(p.id)}
 function tgpCap(p){var L=[],o=optsOf(p),u=(p.unit==="bq"||(!p.unit&&+p.stems>1))?"البوكي":"القطعة",vp=p.vprices||{},diff=o.filter(function(c){var v=+vp[String(c).trim()];return v>0&&v!==+p.price}),c=p.carton;
   L.push("🔖 المرجع: "+p.ref);
   var ps=[+p.price||0].concat(diff.map(function(x){return +vp[String(x).trim()]})),mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);
-  L.push("💰 سعر "+u+": "+(mn===mx?tgpN(mn)+" دج":"من "+tgpN(mn)+" حتى "+tgpN(mx)+" دج"));L.push("💵 بالسنتيم: "+(mn===mx?tgpN(mn*100)+" سنتيم":"من "+tgpN(mn*100)+" حتى "+tgpN(mx*100)+" سنتيم"));
-  if(c&&+c.qty>1&&(+c.unit>0||+c.price>0)){var cu=+c.unit>0?+c.unit:Math.round(+c.price/+c.qty);L.push("");L.push("📦 الكرطون: "+(+c.qty)+" قطعة");L.push("💰 سعر القطعة في الكرطون: "+tgpN(cu)+" دج");L.push("💵 بالسنتيم: "+tgpN(cu*100)+" سنتيم")}
+  L.push("💰 سعر "+u+": "+(mn===mx?tgpN(mn)+" دج":"من "+tgpN(mn)+" حتى "+tgpN(mx)+" دج"));L.push("💵 بالسنتيم: "+(mn===mx?tgpK(mn):"من "+tgpK(mn)+" حتى "+tgpK(mx)));
+  if(c&&+c.qty>1&&(+c.unit>0||+c.price>0)){var cu=+c.unit>0?+c.unit:Math.round(+c.price/+c.qty);L.push("");L.push("📦 الكرطون: "+(+c.qty)+" قطعة");L.push("💰 سعر القطعة في الكرطون: "+tgpN(cu)+" دج");L.push("💵 بالسنتيم: "+tgpK(cu))}
   if(+p.stems>1)L.push("🌹 عدد الورد: "+(+p.stems));
   if(+p.qmin>1)L.push("🔢 أقل كمية: "+(+p.qmin));
   L.push("");L.push("✅ بيع بالجملة فقط");L.push("🚚 التوصيل لكل الولايات");L.push("🤝 الدفع عند الاستلام");var wa=tgpWa((S.settings||{}).tgWa);if(wa){L.push("");L.push("📲 للطلب عبر واتساب:");L.push(wa.d);L.push("https://wa.me/"+wa.n)}
