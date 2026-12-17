@@ -323,7 +323,7 @@ div.f{display:grid;gap:6px;font-size:13.5px;font-weight:500}.xwsh .f{margin-bott
 .rfesw{cursor:default}.rfereset{margin-top:8px;justify-content:center}
 .rfe .rtein .rel{margin-top:6px;font-weight:700}
 .rfeask{z-index:70}.rfeaskbg{z-index:69}
-</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="185";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
+</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="186";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
 </head><body>
 <div id="app"><div class="empty">جارٍ التحميل…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -3483,22 +3483,23 @@ function tgpPr(n){return tgpN(n)+" دج · "+tgpN(Math.round(n*100))+" سنتي�
 function tgpImgs(p){var l=(p.imgs||[]).map(function(x){return x&&x.u}).filter(Boolean);if(p.img&&l.indexOf(p.img)<0)l.unshift(p.img);return l}
 function tgpLink(p){var u=shopUrlOf(S.store||"");return u+(u.indexOf("?")>-1?"&":"?")+"p="+encodeURIComponent(p.id)}
 function tgpCap(p){var L=[],o=optsOf(p),u=(p.unit==="bq"||(!p.unit&&+p.stems>1))?"البوكي":"القطعة",vp=p.vprices||{},diff=o.filter(function(c){var v=+vp[String(c).trim()];return v>0&&v!==+p.price}),c=p.carton;
-  L.push("🌸 "+(String(p.name||"").trim()||p.ref));if(p.name)L.push("🔖 المرجع: "+p.ref);
+  L.push("🔖 المرجع: "+p.ref);
   L.push("💰 سعر "+u+": "+tgpPr(+p.price||0));
   diff.forEach(function(x){L.push("   • "+x+": "+tgpPr(+vp[String(x).trim()]))});
   if(c&&+c.qty>1&&(+c.unit>0||+c.price>0)){var cu=+c.unit>0?+c.unit:Math.round(+c.price/+c.qty);L.push("📦 الكرطون ("+(+c.qty)+" قطعة): "+tgpPr(cu)+" للقطعة")}
   if(+p.stems>1)L.push("🌹 عدد الورد: "+(+p.stems));
   if(o.length&&vtOf(p)!=="model")L.push("🎨 "+kindOf(p)+": "+o.join("، "));else if(o.length)L.push("🎨 "+o.length+" موديلات");
   if(+p.qmin>1)L.push("🔢 أقل كمية: "+(+p.qmin));
-  L.push("");L.push("✅ بيع بالجملة فقط");L.push("🚚 التوصيل لكل الولايات · 💵 الدفع عند الاستلام");L.push("🛒 للطلب: "+tgpLink(p));
+  L.push("");L.push("✅ بيع بالجملة فقط");L.push("🚚 التوصيل لكل الولايات · 💵 الدفع عند الاستلام");var wa=tgpWa((S.settings||{}).tgWa);if(wa)L.push("📲 للطلب عبر واتساب: "+wa.t+"\n"+"https://wa.me/"+wa.n);
   return L.join("\n").slice(0,1024)}
+function tgpWa(v){var d=String(v||"").replace(/\D/g,"");if(/^213[5-7]\d{8}$/.test(d))d="0"+d.slice(3);if(!/^0[5-7]\d{8}$/.test(d))return null;return {t:d.slice(0,4)+" "+d.slice(4,6)+" "+d.slice(6,8)+" "+d.slice(8),n:"213"+d.slice(1)}}
 function tgpChan(v){v=String(v||"").trim();var m=v.match(/^(?:https?:\/\/)?(?:t\.me|telegram\.me)\/([A-Za-z][A-Za-z0-9_]{3,31})\/?$/);if(m)return "@"+m[1];if(/^@?[A-Za-z][A-Za-z0-9_]{3,31}$/.test(v))return "@"+v.replace(/^@/,"");if(/^-100\d{5,15}$/.test(v))return v;return ""}
 function tgpErr(m){m=String(m||"");return /no channel|bad channel/.test(m)?"اكتب اسم القناة أولاً":/too fast/.test(m)?"نشرت بزاف في دقيقة، استنى شوية وعاود":/bad image/.test(m)?"الصورة هذي ما تتنشرش، اختار صورة أخرى":/not enough rights|administrator|have no rights|CHAT_WRITE_FORBIDDEN/i.test(m)?"البوت ماشي مدير (Admin) في القناة: زيدو كمدير بصلاحية «نشر الرسائل» وعاود":/chat not found/i.test(m)?"ما لقيتش القناة: تأكد من الاسم وأن البوت راهو مدير فيها":/HTTP URL|wrong file|IMAGE_PROCESS|failed to get/i.test(m)?"تيليغرام ما قدرش يجيب الصورة، اختار صورة أخرى":/caption is too long/i.test(m)?"النص طويل بزاف (أقصى حد 1024 حرف)":tgErr(m)}
 function tgpSheet(){var g=S.tgp,p=(S.products||[]).find(function(x){return x.id===g.id});if(!p)return "";var st=S.settings||{},ch=st.tgPub,tk=S.tgs&&S.tgs.set,ims=tgpImgs(p),edit=!ch||g.edit,n=String(g.cap||"").length;
   return '<div class="rosh-bg" data-act="tgpx"></div><div class="rosh xwsh tmsh tgpsh" role="dialog" aria-label="نشر في قناة التلغرام"><div class="xwbody"><h2>✈️ نشر في قناة التلغرام</h2>'+
   (S.tgs===null?'<p class="meta">جارٍ التحقق من البوت…</p>':!tk?'<div class="tgpwarn">لازم تربط بوت التلغرام أولاً من <b>الأدوات ← إشعارات تيليغرام</b> (نفس البوت يبعث الطلبيات وينشر في القناة).</div>':'')+
   (edit?'<div class="tgpch"><label class="f">القناة<input id="tgp-ch" dir="ltr" value="'+esc(g.chIn!=null?g.chIn:(ch||""))+'" placeholder="@eulmafleur أو https://t.me/eulmafleur"></label><ol class="tgpst"><li>افتح القناة في تيليغرام ← الإعدادات ← المدراء (Administrators).</li><li>زيد البوت تاعك كمدير وشعّل «نشر الرسائل».</li><li>اكتب اسم القناة هنا واضغط «حفظ القناة».</li></ol><div class="tgprow">'+(ch?'<button type="button" class="rpbtn sm" data-act="tgpchx">إلغاء</button>':'')+'<button type="button" class="rpbtn dark sm" data-act="tgpchsave">حفظ القناة</button></div></div>':'<div class="tgpcur">📣 القناة: <b dir="ltr">'+esc(ch)+'</b><button type="button" data-act="tgpche">تبديل</button></div>')+
-  (ims.length>1?'<div class="f"><span>الصورة</span><div class="tgpims">'+ims.map(function(u){return '<button type="button" data-act="tgpimg" data-u="'+esc(u)+'"'+(u===g.img?' class="on" aria-pressed="true"':' aria-pressed="false"')+'><img src="'+esc(th(u))+'" alt=""></button>'}).join("")+'</div></div>':'')+
+  (g.waE||!tgpWa(st.tgWa)?'<div class="tgpch"><label class="f">رقم الواتساب للطلبات (يبان في المنشور)<input id="tgp-wa" dir="ltr" type="tel" inputmode="tel" value="'+esc(st.tgWa||"")+'" placeholder="0669 61 12 03"></label><div class="tgprow">'+(tgpWa(st.tgWa)?'<button type="button" class="rpbtn sm" data-act="tgpwax">إلغاء</button>':'')+'<button type="button" class="rpbtn dark sm" data-act="tgpwasave">حفظ الرقم</button></div></div>':'<div class="tgpcur">📲 واتساب: <b dir="ltr">'+esc(tgpWa(st.tgWa).t)+'</b><button type="button" data-act="tgpwae">تبديل</button></div>')+(ims.length>1?'<div class="f"><span>الصورة</span><div class="tgpims">'+ims.map(function(u){return '<button type="button" data-act="tgpimg" data-u="'+esc(u)+'"'+(u===g.img?' class="on" aria-pressed="true"':' aria-pressed="false"')+'><img src="'+esc(th(u))+'" alt=""></button>'}).join("")+'</div></div>':'')+
   '<div class="tgppv">'+(g.img?'<img src="'+esc(g.img)+'" alt="">':'')+'<label class="f"><span>النص <small class="meta" id="tgpn">'+n+' / 1024</small></span><textarea id="tgp-cap" rows="11" maxlength="1024">'+esc(g.cap||"")+'</textarea></label><button type="button" class="tgpre" data-act="tgpreset">↺ إرجاع النص الأصلي</button></div>'+
   (g.err?'<div class="rshmsg bad">'+esc(g.err)+'</div>':'')+
   '</div><div class="xwbtns tgp2"><button type="button" class="rpbtn" data-act="tgpx">إلغاء</button><button type="button" class="rpbtn dark tgpgo" data-act="tgpsend"'+(g.busy||!tk||!ch||edit?' disabled':'')+'>'+(g.busy?'⏳ جارٍ النشر…':'✈️ نشر')+'</button></div></div>'}
@@ -3508,6 +3509,9 @@ async function tgpClick(a,b){var g=S.tgp;
   if(a==="tgpx"){if(g.busy)return true;S.tgp=null;render();return true}
   if(a==="tgpimg"){g.img=b.dataset.u;render();return true}
   if(a==="tgpreset"){var p2=(S.products||[]).find(function(x){return x.id===g.id});if(p2)g.cap=tgpCap(p2);render();return true}
+  if(a==="tgpwae"){g.waE=true;g.err="";render();return true}
+  if(a==="tgpwax"){g.waE=false;g.err="";render();return true}
+  if(a==="tgpwasave"){var wv=tgpWa((document.getElementById("tgp-wa")||{}).value);if(!wv){g.err="رقم الواتساب ماشي صحيح. مثال: 0669 61 12 03";render();return true}var we=await saveSettingsPatch({tgWa:wv.n});if(we){g.err="تعذّر الحفظ، عاود";render();return true}g.waE=false;g.err="";var pw=(S.products||[]).find(function(x){return x.id===g.id});if(pw)g.cap=tgpCap(pw);toast("✅ تحفظ الرقم");render();return true}
   if(a==="tgpche"){g.edit=true;g.chIn=null;g.err="";render();return true}
   if(a==="tgpchx"){g.edit=false;g.chIn=null;g.err="";render();return true}
   if(a==="tgpchsave"){var raw=(document.getElementById("tgp-ch")||{}).value||"",c=tgpChan(raw);g.chIn=raw;if(!c){g.err="اسم القناة ماشي صحيح. مثال: @eulmafleur";render();return true}g.err="";var e=await saveSettingsPatch({tgPub:c});if(e){g.err="تعذّر الحفظ، عاود";render();return true}g.edit=false;g.chIn=null;toast("✅ تحفظت القناة");render();return true}
