@@ -323,7 +323,7 @@ div.f{display:grid;gap:6px;font-size:13.5px;font-weight:500}.xwsh .f{margin-bott
 .rfesw{cursor:default}.rfereset{margin-top:8px;justify-content:center}
 .rfe .rtein .rel{margin-top:6px;font-weight:700}
 .rfeask{z-index:70}.rfeaskbg{z-index:69}
-</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="187";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
+</style><script>try{localStorage.setItem("nb-staff","1")}catch(e){}var APPV="188";(function(){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!==APPV&&sessionStorage.getItem("nbv")!==v){sessionStorage.setItem("nbv",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})();</script>
 </head><body>
 <div id="app"><div class="empty">جارٍ التحميل…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -3478,20 +3478,20 @@ function tgCard(st){if(S.tgs===undefined){S.tgs=null;sb.rpc("secret_status",{k:"
 async function tgWait(rid){for(var i=0;i<20;i++){await new Promise(function(z){setTimeout(z,1000)});var r=await sb.rpc("tg_result",{rid:rid});if(r.data&&r.data.done)return r.data}return {done:false,ok:false,error:"لم يردّ تيليغرام، أعد المحاولة"}}
 function tgErr(m){m=String(m||"");return /no token/.test(m)?"احفظ رمز البوت أولاً":/no chat/.test(m)?"اختر المجموعة أولاً":/Unauthorized/i.test(m)?"رمز البوت غير صحيح، انسخه من جديد من BotFather":/chat not found/i.test(m)?"لم أجد المجموعة، أعد البحث واخترها من جديد":/kicked|not a member/i.test(m)?"البوت ليس داخل المجموعة، أضفه من جديد":/upgraded to a supergroup/i.test(m)?"تغيّر رقم المجموعة، أعد البحث واخترها من جديد":m}
 /* ===== publish product to Telegram channel ===== */
-function tgpN(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function tgpN(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
 function tgpPr(n){return tgpN(n)+" دج · "+tgpN(Math.round(n*100))+" سنتيم"}
 function tgpImgs(p){var l=(p.imgs||[]).map(function(x){return x&&x.u}).filter(Boolean);if(p.img&&l.indexOf(p.img)<0)l.unshift(p.img);return l}
 function tgpLink(p){var u=shopUrlOf(S.store||"");return u+(u.indexOf("?")>-1?"&":"?")+"p="+encodeURIComponent(p.id)}
 function tgpCap(p){var L=[],o=optsOf(p),u=(p.unit==="bq"||(!p.unit&&+p.stems>1))?"البوكي":"القطعة",vp=p.vprices||{},diff=o.filter(function(c){var v=+vp[String(c).trim()];return v>0&&v!==+p.price}),c=p.carton;
   L.push("🔖 المرجع: "+p.ref);
   var ps=[+p.price||0].concat(diff.map(function(x){return +vp[String(x).trim()]})),mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);
-  L.push("💰 سعر "+u+": "+(mn===mx?tgpPr(mn):"من "+tgpPr(mn)+" حتى "+tgpPr(mx)));
-  if(c&&+c.qty>1&&(+c.unit>0||+c.price>0)){var cu=+c.unit>0?+c.unit:Math.round(+c.price/+c.qty);L.push("📦 الكرطون ("+(+c.qty)+" قطعة): "+tgpPr(cu)+" للقطعة")}
+  L.push("💰 سعر "+u+": "+(mn===mx?tgpN(mn)+" دج":"من "+tgpN(mn)+" حتى "+tgpN(mx)+" دج"));L.push("💵 بالسنتيم: "+(mn===mx?tgpN(mn*100)+" سنتيم":"من "+tgpN(mn*100)+" حتى "+tgpN(mx*100)+" سنتيم"));
+  if(c&&+c.qty>1&&(+c.unit>0||+c.price>0)){var cu=+c.unit>0?+c.unit:Math.round(+c.price/+c.qty);L.push("");L.push("📦 الكرطون: "+(+c.qty)+" قطعة");L.push("💰 سعر القطعة في الكرطون: "+tgpN(cu)+" دج");L.push("💵 بالسنتيم: "+tgpN(cu*100)+" سنتيم")}
   if(+p.stems>1)L.push("🌹 عدد الورد: "+(+p.stems));
   if(+p.qmin>1)L.push("🔢 أقل كمية: "+(+p.qmin));
-  L.push("");L.push("✅ بيع بالجملة فقط");L.push("🚚 التوصيل لكل الولايات · 💵 الدفع عند الاستلام");var wa=tgpWa((S.settings||{}).tgWa);if(wa)L.push("📲 للطلب عبر واتساب: "+wa.t+"\n"+"https://wa.me/"+wa.n);
+  L.push("");L.push("✅ بيع بالجملة فقط");L.push("🚚 التوصيل لكل الولايات");L.push("🤝 الدفع عند الاستلام");var wa=tgpWa((S.settings||{}).tgWa);if(wa){L.push("");L.push("📲 للطلب عبر واتساب:");L.push(wa.d);L.push("https://wa.me/"+wa.n)}
   return L.join("\n").slice(0,1024)}
-function tgpWa(v){var d=String(v||"").replace(/\D/g,"");if(/^213[5-7]\d{8}$/.test(d))d="0"+d.slice(3);if(!/^0[5-7]\d{8}$/.test(d))return null;return {t:d.slice(0,4)+" "+d.slice(4,6)+" "+d.slice(6,8)+" "+d.slice(8),n:"213"+d.slice(1)}}
+function tgpWa(v){var d=String(v||"").replace(/\D/g,"");if(/^213[5-7]\d{8}$/.test(d))d="0"+d.slice(3);if(!/^0[5-7]\d{8}$/.test(d))return null;return {t:d.slice(0,4)+" "+d.slice(4,6)+" "+d.slice(6,8)+" "+d.slice(8),d:d,n:"213"+d.slice(1)}}
 function tgpChan(v){v=String(v||"").trim();var m=v.match(/^(?:https?:\/\/)?(?:t\.me|telegram\.me)\/([A-Za-z][A-Za-z0-9_]{3,31})\/?$/);if(m)return "@"+m[1];if(/^@?[A-Za-z][A-Za-z0-9_]{3,31}$/.test(v))return "@"+v.replace(/^@/,"");if(/^-100\d{5,15}$/.test(v))return v;return ""}
 function tgpErr(m){m=String(m||"");return /no channel|bad channel/.test(m)?"اكتب اسم القناة أولاً":/too fast/.test(m)?"نشرت بزاف في دقيقة، استنى شوية وعاود":/bad image/.test(m)?"الصورة هذي ما تتنشرش، اختار صورة أخرى":/not enough rights|administrator|have no rights|CHAT_WRITE_FORBIDDEN/i.test(m)?"البوت ماشي مدير (Admin) في القناة: زيدو كمدير بصلاحية «نشر الرسائل» وعاود":/chat not found/i.test(m)?"ما لقيتش القناة: تأكد من الاسم وأن البوت راهو مدير فيها":/HTTP URL|wrong file|IMAGE_PROCESS|failed to get/i.test(m)?"تيليغرام ما قدرش يجيب الصورة، اختار صورة أخرى":/caption is too long/i.test(m)?"النص طويل بزاف (أقصى حد 1024 حرف)":tgErr(m)}
 function tgpSheet(){var g=S.tgp,p=(S.products||[]).find(function(x){return x.id===g.id});if(!p)return "";var st=S.settings||{},ch=st.tgPub,tk=S.tgs&&S.tgs.set,ims=tgpImgs(p),edit=!ch||g.edit,n=String(g.cap||"").length;
