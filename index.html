@@ -645,7 +645,7 @@ function orderText(){
 function chCur(){var k=chK();if(!k)return data.shop.chan||{};return (Array.isArray(data.shop.chans)&&data.shop.chans.find(function(x){return x&&x.k===k}))||{}}
 function waPhone(){var cp=S.chan&&chCur().ph,d=String(cp||data.shop.phone||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.charAt(0)==="0")d="213"+d.slice(1);return d}
 function waHref(){return "https://wa.me/"+waPhone()+"?text="+encodeURIComponent(orderText())}
-function formOk(){return minOk()&&comOk()&&form.name.trim()&&dzOk(form.phone)&&form.wilaya&&(addrOff()||form.address.trim())&&(!attackOn()||!!S.hvOk)}
+function formOk(){return minOk()&&comOk()&&form.name.trim()&&dzOk(form.phone)&&form.wilaya&&(!attackOn()||!!S.hvOk)}
 function attackOn(){var u=data.shop&&data.shop.spam&&data.shop.spam.attackUntil;return !!(u&&new Date(u)>new Date())}
 function hvBtn(){return '<button type="button" class="hvbtn'+(S.hvOk?' on':'')+'" data-act="hvok">'+(S.hvOk?'✅ تمّ التحقق':'☐ أنا لست روبوت — اضغط هنا')+'</button>'}
 function addrOff(){return !!(data.shop&&data.shop.addrOff===true)}
@@ -666,10 +666,10 @@ function cartView(){
   fld('wilaya','الولاية'+R,'<select id="f-wilaya" data-f="wilaya">'+opts+'</select>')+
   '<div class="fld" id="fw-commune"><div id="combox">'+comBox()+'</div><span class="fe" id="fe-commune"></span></div>'+
   '<div class="fld sdel" id="fw-delivery"><span class="fl">طريقة التوصيل'+R+'</span><div id="dlbox">'+dlBox()+'</div><span class="fe" id="fe-delivery"></span></div>'+
-  (attackOn()?hvBtn():'')+(addrOff()?'':fld('address','العنوان'+R,'<input id="f-address" data-f="address" value="'+esc(form.address)+'" placeholder="مثال: حي 500 مسكن، عمارة 12">'))+'</section>'+
+  (attackOn()?hvBtn():'')+(addrOff()?'':fld('address','العنوان <span class="muted small">(اختياري)</span>','<input id="f-address" data-f="address" value="'+esc(form.address)+'" placeholder="مثال: حي 500 مسكن، عمارة 12">'))+'</section>'+
   
   '<section class="panel sumbox"><div class="srow stot"><span>المنتجات</span><b id="tot">'+fmt(cartTotal())+'</b></div><div id="minbox">'+minBox()+'</div><div id="shipbox">'+shipBox()+'</div>'+
-  '<span class="muted small" id="sendhint">'+(!waPhone()?"رقم واتساب المتجر غير مضبوط بعد.":(ready?"تصلنا طلبيتك مباشرة، وسنتصل بك لتأكيدها.":"املأ الاسم والهاتف والولاية والبلدية والعنوان أولاً."))+'</span>'+
+  '<span class="muted small" id="sendhint">'+(!waPhone()?"رقم واتساب المتجر غير مضبوط بعد.":(ready?"تصلنا طلبيتك مباشرة، وسنتصل بك لتأكيدها.":"املأ الاسم والهاتف والولاية والبلدية أولاً."))+'</span>'+
   '<details id="sendfail" hidden><summary class="small">لم تُرسل الطلبية؟ أرسلها عبر واتساب</summary><div style="display:grid;gap:10px;margin-top:10px"><div class="orderbox" id="otext">'+esc(orderText())+'</div><div class="row"><button class="btn btn-sm" data-act="copy">نسخ الطلبية</button><span class="small">رقم المتجر: <b dir="ltr">'+esc(data.shop.phone||"—")+'</b></span></div></div></details>'+
   '</section>'+
   '<div class="sendbar ckbar ckb2"><div class="ckt"><small>المجموع عند الاستلام</small><b id="sbtot">'+fmt(grandTotal())+'</b></div><a id="send" class="btn btn-wa" href="#" aria-disabled="false">أرسل الطلبية ←</a></div></main>';
@@ -740,7 +740,7 @@ function refreshGrid(){var g=document.getElementById("grid");if(g)g.innerHTML=gr
 function refreshSend(){
   var a=document.getElementById("send");if(!a)return;var ready=formOk()&&waPhone();
   a.href="#";a.setAttribute("aria-disabled","false");
-  var h=document.getElementById("sendhint");if(h)h.textContent=!waPhone()?"رقم واتساب المتجر غير مضبوط بعد.":(ready?"تصلنا طلبيتك مباشرة، وسنتصل بك لتأكيدها.":"املأ الاسم والهاتف والولاية والبلدية والعنوان أولاً.");
+  var h=document.getElementById("sendhint");if(h)h.textContent=!waPhone()?"رقم واتساب المتجر غير مضبوط بعد.":(ready?"تصلنا طلبيتك مباشرة، وسنتصل بك لتأكيدها.":"املأ الاسم والهاتف والولاية والبلدية أولاً.");
   var o=document.getElementById("otext");if(o)o.textContent=orderText();
   var t=document.getElementById("tot");if(t)t.textContent=fmt(cartTotal());updShip();
   var c=document.getElementById("cc");if(c)c.textContent=cartCount();
@@ -885,7 +885,7 @@ function formErrors(){var e=[],l=comList(),desk=form.delivery==="مكتب";
   if(!form.wilaya)e.push(["wilaya","اختر ولايتك."]);
   else{var q=shipQ();if(q&&q.none)e.push(["delivery","التوصيل غير متاح لهذه الولاية حالياً."]);else if(q&&q.nomode)e.push(["delivery",desk?"لا يوجد مكتب توصيل في ولايتك، اختر «إلى المنزل».":"التوصيل إلى المنزل غير متاح، اختر «مكتب التوصيل»."]);
     if(Array.isArray(l)&&l.length&&!comOk())e.push(["commune",desk?"اختر مكتب التوصيل الأقرب لك.":"اختر بلديتك."])}
-  if(attackOn()&&!S.hvOk)e.push(["min","اضغط «أنا لست روبوت» قبل إرسال الطلب."]);if(!addrOff()&&!String(form.address||"").trim())e.push(["address","اكتب عنوانك (الحي، رقم البيت)."]);
+  if(attackOn()&&!S.hvOk)e.push(["min","اضغط «أنا لست روبوت» قبل إرسال الطلب."]);
   if(!waPhone())e.push(["min","رقم واتساب المتجر غير مضبوط، تواصل معنا."]);
   return e}
 function clearErr(k){var w=document.getElementById("fw-"+k),m=document.getElementById("fe-"+k);if(w)w.classList.remove("bad");if(m)m.textContent=""}
@@ -1269,7 +1269,7 @@ function rProduct(p,lp){var sl=rSel(p),o=lpOpts(p,lp);if(lp&&o.length&&sl.c&&o.i
   fld('wilaya',rfL("wilaya","الولاية","📍")+R,'<select id="f-wilaya" data-f="wilaya"><option value="">اختر الولاية</option>'+opts+'</select>')+
   '<div class="fld" id="fw-commune"><div id="combox">'+comBox()+'</div><span class="fe" id="fe-commune"></span></div>'+
   '<div class="fld sdel" id="fw-delivery"><span class="fl">'+rfL("deliv","طريقة التوصيل","🚚")+R+'</span><div id="dlbox">'+dlBox()+'</div><span class="fe" id="fe-delivery"></span></div>'+
-  (attackOn()?hvBtn():'')+(addrOff()?'':fld('address',rfL("addr","العنوان","🏠")+R,'<input id="f-address" data-f="address" value="'+esc(form.address)+'" placeholder="'+rfT("phAddr","الحي، رقم البيت")+'">'))+
+  (attackOn()?hvBtn():'')+(addrOff()?'':fld('address',rfL("addr","العنوان","🏠")+' <span class="muted small">(اختياري)</span>','<input id="f-address" data-f="address" value="'+esc(form.address)+'" placeholder="'+rfT("phAddr","الحي، رقم البيت")+'">'))+
   '<div class="rsum" id="rsum">'+rSum(p)+'</div>'+(rfInl()?'<div class="rfinb">'+rfBtn(p)+'</div>':'')+(rfT("note","")?'<p class="rfnote">'+rfT("note","")+'</p>':'')+'</section>'+
   (rfInl()?'':'<div class="sendbar ckbar">'+rfBtn(p)+'</div>')+(lp?lpPost:'')+'</main>'}
 function rFee(){var q=shipQ();return q&&q.fee?q.fee:0}
