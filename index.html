@@ -480,6 +480,7 @@ function src1(p,u){return wsrc(osrc(p,u))}
 function sameColor(a,b){a=String(a||"").trim();b=String(b||"").trim();return !!a&&!!b&&(a===b||a.indexOf(b)===0||b.indexOf(a)===0)}
 function imgIndex(p,color){if(!color)return 0;if(isModel(p)){var j=(p.imgs||[]).findIndex(function(m,i){return (String(m.c||"").trim()||String(i+1))===color});return j<0?0:j}var i=(p.imgs||[]).findIndex(function(m){return sameColor(m.c,color)});return i<0?0:i}
 function img(p,color){if(!p)return "";var m=(p.imgs||[])[imgIndex(p,color)];return src1(p,m?m.u:p.img)}
+function img0(p,color){if(!p)return "";var m=(p.imgs||[])[imgIndex(p,color)];return osrc(p,m?m.u:p.img)}
 function addColor(p,c){c=String(c||"").trim();if(!c)return;var cs=splitColors(p.colors);if(!cs.some(function(x){return sameColor(x,c)})){cs.push(c);p.colors=cs.join("، ")}}
 function isModel(p){return p&&p.vt==="model"}
 var VT={color:"اللون",model:"الموديل",size:"الحجم",custom:"يدوي"};
@@ -529,7 +530,7 @@ function cartTotal(){return cartLines().reduce(function(s,x){return s+linePrice(
 function saveCart(){store("cart",cart);if(cart.length)abSave();else abDone()}
 var abT=null,abTried=false,abFail="";function abSid(){var v=null;try{v=localStorage.getItem("nb-sid")}catch(e){}if(!v||!/^[a-z0-9]{8,40}$/.test(v)){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).replace(/[^a-z0-9]/g,"");try{localStorage.setItem("nb-sid",v)}catch(e){}}return v}
 function abSave(){clearTimeout(abT);abT=setTimeout(function(){try{if(placing||!cart.length||!dzOk(form.phone))return;
-  var items=cartLines().map(function(x){return{id:x.p.id,ref:x.p.ref,name:x.p.name||undefined,img:img(x.p,x.l.color),variant:lineParts(x.p,x.l),note:(x.l.note||"").trim()||undefined,color:x.l.color||"",x:x.l.x||{},qty:x.l.qty,price:linePrice(x.p,x.l),carton:x.l.ct&&ctnOf(x.p)?ctnOf(x.p).qty:undefined}});
+  var items=cartLines().map(function(x){return{id:x.p.id,ref:x.p.ref,name:x.p.name||undefined,img:img0(x.p,x.l.color),variant:lineParts(x.p,x.l),note:(x.l.note||"").trim()||undefined,color:x.l.color||"",x:x.l.x||{},qty:x.l.qty,price:linePrice(x.p,x.l),carton:x.l.ct&&ctnOf(x.p)?ctnOf(x.p).qty:undefined}});
   var w=form.wilaya?(form.wilaya+" - "+WILAYAS[form.wilaya-1]):"";
   var cu={name:(form.name||"").trim(),phone:(form.phone||"").trim(),wilaya:w,wilaya_no:form.wilaya?String(form.wilaya):"",commune:form.commune||"",commune_ar:form.commune?comAr(form.commune):"",address:(form.address||"").trim(),delivery:form.delivery||""};var ers=[];try{ers=formErrors().map(function(e){return e[1]})}catch(e){}cu.why={tried:abTried,errs:ers.slice(0,6),fee:feeFor(form.delivery||"منزل"),pcs:cartPieces(),min:minQ(),fail:abFail||undefined};
   fetch(SB_URL+"/rest/v1/rpc/save_abandoned",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({store:STORE,sid:abSid(),customer:cu,items:items,total:cartTotal()})}).catch(function(){})}catch(e){}},1500)}
@@ -804,7 +805,7 @@ app.addEventListener("click",function(e){
 var placing=false;
 async function placeOrder(){
   if(placing)return;var sq=shipQ();if(sq&&(sq.none||sq.nomode)){toast(sq.none?"التوصيل غير متاح لهذه الولاية حالياً":"اختر طريقة توصيل متاحة لولايتك");return}placing=true;var a=document.getElementById("send");if(a){a.setAttribute("aria-disabled","true");a.textContent="جارٍ إرسال الطلبية…"}
-  var items=cartLines().map(function(x){return{id:x.p.id,ref:x.p.ref,name:x.p.name||undefined,img:img(x.p,x.l.color),variant:lineParts(x.p,x.l),note:(x.l.note||"").trim()||undefined,color:x.l.color||"",x:x.l.x||{},qty:x.l.qty,price:linePrice(x.p,x.l),carton:x.l.ct&&ctnOf(x.p)?ctnOf(x.p).qty:undefined}});
+  var items=cartLines().map(function(x){return{id:x.p.id,ref:x.p.ref,name:x.p.name||undefined,img:img0(x.p,x.l.color),variant:lineParts(x.p,x.l),note:(x.l.note||"").trim()||undefined,color:x.l.color||"",x:x.l.x||{},qty:x.l.qty,price:linePrice(x.p,x.l),carton:x.l.ct&&ctnOf(x.p)?ctnOf(x.p).qty:undefined}});
   var w=form.wilaya?(form.wilaya+" - "+WILAYAS[form.wilaya-1]):"";
   var customer={name:form.name.trim(),phone:form.phone.trim(),wilaya:w,wilaya_no:String(form.wilaya),commune:form.commune||"",commune_ar:comAr(form.commune),address:form.address.trim(),delivery:form.delivery,notes:form.notes||""};try{var hpe=document.getElementById("f-hp");customer._hp=hpe?hpe.value:"";if(ft0)customer._ft=Math.round((Date.now()-ft0)/100)/10;customer._dev=devId();if(S.hvOk)customer._chk="ok-"+(S.hvOk%1e9)}catch(e){}
   try{var r=await fetch(SB_URL+"/rest/v1/rpc/place_order",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({customer:customer,items:items,store:STORE})});
